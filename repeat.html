@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Повторение — Надзор и контроль</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0f1117; --card: #1a1d27; --card2: #1e2133; --border: #2a2d3e;
+  --accent: #6c8fff; --green: #52d98e; --gold: #ffb547; --red: #ff6b6b; --purple: #c084fc;
+  --text: #e8eaf6; --muted: #9499b8; --muted2: #5c607a;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; padding-bottom: 3rem; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(15,17,23,.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: .65rem 1rem;
+  display: flex; align-items: center; gap: .75rem;
+}
+.topbar a { color: var(--accent); text-decoration: none; font-size: .8rem; font-weight: 600; }
+.topbar-title { font-size: .85rem; font-weight: 700; flex: 1; }
+.timer-wrap { display: flex; align-items: center; gap: .45rem; }
+.timer {
+  font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 900;
+  color: var(--gold); min-width: 3.5rem; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.timer.red { color: var(--red); animation: pulse .8s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.45} }
+.tbtn {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); font-family: 'Inter', sans-serif; font-size: .75rem; font-weight: 700;
+  padding: .3rem .7rem; border-radius: 6px; cursor: pointer; transition: all .15s;
+}
+.tbtn:hover { border-color: var(--gold); color: var(--gold); }
+
+.main { max-width: 900px; margin: 0 auto; padding: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: .75rem; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.card-head {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .65rem .9rem; border-bottom: 1px solid var(--border);
+}
+.card-icon { font-size: 1rem; }
+.card-head h3 { font-size: .82rem; font-weight: 700; flex: 1; }
+.card-body { padding: .75rem .9rem; }
+
+.row {
+  display: flex; gap: .55rem; margin-bottom: .55rem;
+  font-size: .82rem; line-height: 1.55;
+}
+.row:last-child { margin: 0; }
+.row-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 6px;
+}
+.row-dot.blue { background: var(--accent); }
+.row-dot.green { background: var(--green); }
+.row-dot.gold { background: var(--gold); }
+.row-dot.purple { background: var(--purple); }
+.row-dot.red { background: var(--red); }
+.row-t strong { color: var(--text); display: block; font-size: .78rem; margin-bottom: .05rem; }
+.row-t { color: var(--muted); }
+
+.f-item { margin-bottom: .6rem; }
+.f-item:last-child { margin: 0; }
+.f-name { font-size: .7rem; font-weight: 700; color: var(--muted2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .12rem; }
+.f-val { font-size: .88rem; font-weight: 700; color: var(--gold); }
+.f-note { font-size: .75rem; color: var(--muted); margin-top: .05rem; }
+
+/* Ловушки — на всю ширину */
+.trap-card {
+  grid-column: 1 / -1;
+  background: rgba(255,107,107,.05); border-color: rgba(255,107,107,.2);
+}
+.trap-card .card-head { border-bottom-color: rgba(255,107,107,.15); }
+.trap-card .card-head h3 { color: var(--red); }
+.trap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .4rem; }
+.trap-row { display: flex; gap: .5rem; font-size: .81rem; line-height: 1.5; }
+.trap-x { color: var(--red); font-weight: 900; flex-shrink: 0; }
+.trap-t { color: var(--muted); }
+.trap-t b { color: var(--red); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html">← Назад</a>
+  <div class="topbar-title">⚡ Повторение</div>
+  <div class="timer-wrap">
+    <div class="timer" id="tmr">15:00</div>
+    <button class="tbtn" id="tbtn" onclick="toggleTimer()">▶</button>
+    <button class="tbtn" onclick="resetTimer()">↺</button>
+  </div>
+</div>
+
+<div class="main">
+<div class="grid">
+
+<!-- 1. Органы надзора -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">🏛</span><h3>Органы государственного надзора</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Роструд</strong>Трудовое законодательство, ОТ, расследование НС (ст. 353 ТК РФ)</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Ростехнадзор</strong>Промбезопасность, ядерная, атомная, гидросооружения. С 2004 = Госгортехнадзор + Госатомнадзор + Госэнергонадзор</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Роспотребнадзор</strong>Санитарно-эпидемиологический надзор (ФЗ № 52, 1999)</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Росприроднадзор</strong>Федеральный экологический надзор (ФЗ № 7, 2002)</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Генеральный прокурор</strong>Высший надзор за исполнением законов о безопасности во ВСЕХ сферах</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>Контроль vs Надзор</strong>Контроль — вмешательство + ведомственная подчинённость; Надзор — только наблюдение, без вмешательства, без подчинённости</div></div>
+  </div>
+</div>
+
+<!-- 2. Роструд и служба ОТ -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">👷</span><h3>Роструд — служба ОТ</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>Задачи (ст. 355 ТК РФ)</strong>Защита трудовых прав; соблюдение ТК; информирование; доведение нарушений до органов власти</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>Структура службы ОТ</strong>&lt;10 чел → ответственность работодателя; 10+ → комиссия; 100+ → специалист; 1000+ → служба ОТ</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Периодичность плановых проверок</strong>Высокий риск — раз в 2 г.; Значительный — раз в 3 г.; Средний — раз в 5 л.; Умеренный — раз в 6 л.; Низкий — не проводятся</div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>4-ступенчатый контроль</strong>1 — ежедневно (мастер); 2 — еженедельно (руководитель цеха + уполном.); 3 — ежемесячно (служба ОТ); 4 — ежеквартально (руководитель + комитет ОТ)</div></div>
+  </div>
+</div>
+
+<!-- 3. Комитет ОТ -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">🤝</span><h3>Комитет (комиссия) по охране труда</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Основа</strong>Ст. 218 ТК РФ. Паритетный состав: работодатель + профсоюз/представители работников</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>Председатель / Зам / Секретарь</strong>Работодатель / Представитель профсоюза / Работник службы ОТ</div></div>
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>Обучение членов</strong>За счёт работодателя, не реже <b>1 раза в 3 года</b></div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>3 задачи</strong>1) Программа по предупреждению травматизма; 2) Проверки рабочих мест; 3) Информирование о рисках и компенсациях</div></div>
+  </div>
+</div>
+
+<!-- 4. Аудит ОТ -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">🔍</span><h3>Аудит охраны труда</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Определение</strong>Независимая проверка положения ОТ + оценка соответствия деятельности нормативным требованиям (ГОСТ Р 12.0.008-2009)</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>3 вида</strong>1-я сторона — внутренний; 2-я — потребители; 3-я — внешний независимый для сертификации СУОТ</div></div>
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>5 принципов</strong>Этичность · Беспристрастность · Профессиональная осмотрительность · Независимость · Подход на свидетельстве</div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>Когда проводят</strong>Периодически; перед проверкой надзорных органов; при смене собственника; при изменении статуса</div></div>
+  </div>
+</div>
+
+<!-- 5. Несчастные случаи -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">📋</span><h3>Несчастные случаи на производстве</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>Лёгкий НС — акт Н-1</strong>Комиссия: специалист по ОТ + профсоюз + работодатель. Срок: 3 дня (до 15 при необходимости). Уведомление: только СФР в течение 3 дней</div></div>
+    <div class="row"><div class="row-dot red"></div><div class="row-t"><strong>Тяжёлый / смертельный</strong>+ Госинспектор труда + орган власти субъекта РФ + территор. профсоюз. Срок: 15 дней. Уведомление всех органов за 24 часа</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Срок хранения акта Н-1</strong>45 лет</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>3 группы причин</strong>Технические (оборудование); Организационные (нарушения, необученность); Санитарно-гигиенические (микроклимат, шум, вибрация)</div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>Кого уведомить о тяжёлом НС (24 ч)</strong>ГИТ · Прокуратура · СФР · Местная администрация · Ростехнадзор (для ОПО)</div></div>
+  </div>
+</div>
+
+<!-- 6. Формулы -->
+<div class="card" style="background: rgba(255,181,71,.04); border-color: rgba(255,181,71,.2);">
+  <div class="card-head"><span class="card-icon">📐</span><h3>Ключевые формулы ОТ</h3></div>
+  <div class="card-body">
+    <div class="f-item">
+      <div class="f-name">Коэффициент уровня ОТ</div>
+      <div class="f-val">К_от = (К_сп + К_б + К_впр) / 3</div>
+      <div class="f-note">К_сп — соблюдение правил; К_б — безопасность оборудования; К_впр — выполнение плановых работ</div>
+    </div>
+    <div class="f-item">
+      <div class="f-name">Коэффициент частоты НС</div>
+      <div class="f-val">К_ч = (N / P) × 1000</div>
+      <div class="f-note">N — число НС; P — списочный состав работающих</div>
+    </div>
+    <div class="f-item">
+      <div class="f-name">Коэффициент тяжести НС</div>
+      <div class="f-val">К_т = Т / N</div>
+      <div class="f-note">Т — дни нетрудоспособности; N — число НС</div>
+    </div>
+    <div class="f-item">
+      <div class="f-name">Материальные потери</div>
+      <div class="f-val">К_п = К_ч × К_т = (Т / P) × 1000</div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. Экологическое нормирование -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">📊</span><h3>Экологические нормативы</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>ПДКрз</strong>Воздух рабочей зоны (до 2 м над полом). 8 ч/день на протяжении всей карьеры — не вызывает заболеваний</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>ПДКмр</strong>Воздух населённых мест. Нет рефлекторных реакций при 20-минутном вдыхании</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>ПДКсс</strong>Воздух населённых мест. Нет воздействия при годах вдыхания</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>ПДВ / ПДС</strong>Предельно допустимый выброс/сброс предприятия — не вызывает превышения ПДК в ОС</div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>ВСВ</strong>Временно согласованные выбросы — когда ПДВ недостижим. С поэтапным снижением. В РФ на ПДВ — 15–20% производств</div></div>
+  </div>
+</div>
+
+<!-- 8. Зоны риска и СЗЗ -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">⚠️</span><h3>Зоны риска и СЗЗ</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>Приемлемый риск</strong>≤ 10⁻⁶ смертей/чел./год — стихийные явления</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Переходная зона</strong>10⁻⁶ – 10⁻³ — большинство видов деятельности</div></div>
+    <div class="row"><div class="row-dot red"></div><div class="row-t"><strong>Неприемлемый риск</strong>≥ 10⁻³ — шахтёры, металлурги: 10⁻⁴–10⁻³; лётчики: &gt;10⁻²</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>Классы опасности / СЗЗ</strong>I — 1000 м · II — 500 м · III — 300 м · IV — 100 м · V — 50 м</div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>Период восстановления экосистемы</strong>I — необратимо; II — ≥30 лет; III — ≥10 лет; IV — ≥3 лет; V — практически не нарушена</div></div>
+  </div>
+</div>
+
+<!-- 9. Ответственность -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">⚖️</span><h3>Виды ответственности</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>Дисциплинарная</strong>Замечание, выговор, увольнение. Штраф и перевод на нижеоплачиваемую должность ЗАПРЕЩЕНЫ как дисциплинарные</div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>Административная</strong>Штраф, конфискация, арест до 15 сут (при КТО/ЧП — до 30 сут), дисквалификация, приостановление деятельности</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>Материальная</strong>Обязанность возместить причинённый ущерб</div></div>
+    <div class="row"><div class="row-dot red"></div><div class="row-t"><strong>Уголовная (ст. 216 УК РФ)</strong>НС при строительных работах: тяжкий вред — до 3 лет; смерть 1 — до 5 лет; смерть 2+ — до 7 лет. Ст. 9.1 КоАП: грубое нарушение пром. безопасности — 500 000–1 млн руб.</div></div>
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>Срок исковой давности по экологическому вреду</strong>20 лет (ч. 3 ст. 78 ФЗ «Об охране ОС»)</div></div>
+  </div>
+</div>
+
+<!-- 10. Нормативно-правовые акты -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">📜</span><h3>Ключевые нормативно-правовые акты</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>ТК РФ (2001)</strong>Трудовые отношения, охрана труда, НС, расследование</div></div>
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>ФЗ № 7 (2002)</strong>Охрана окружающей среды. Виды контроля, ГЭЭ, возмещение вреда, исковая давность 20 лет</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>ФЗ № 116 (1997)</strong>Промышленная безопасность ОПО</div></div>
+    <div class="row"><div class="row-dot purple"></div><div class="row-t"><strong>ФЗ № 426-ФЗ (2013)</strong>СОУТ — специальная оценка условий труда</div></div>
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>ФЗ № 294-ФЗ (2008)</strong>Защита прав юрлиц при государственном контроле</div></div>
+    <div class="row"><div class="row-dot red"></div><div class="row-t"><strong>Приказ Минтруда № 223н (2022)</strong>Порядок расследования НС; формы документов</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>Приказ Минтруда № 772н (2021)</strong>Требования к инструкциям по ОТ — 5 разделов</div></div>
+  </div>
+</div>
+
+<!-- 11. СОУТ и СУОТ -->
+<div class="card">
+  <div class="card-head"><span class="card-icon">📈</span><h3>СОУТ и СУОТ</h3></div>
+  <div class="card-body">
+    <div class="row"><div class="row-dot gold"></div><div class="row-t"><strong>СОУТ</strong>Специальная оценка условий труда (ФЗ № 426-ФЗ, 2013). Раз в 5 лет. Классы: 1 — оптимальные, 2 — допустимые, 3 — вредные, 4 — опасные. Итог: тарифы страхвзносов, компенсации</div></div>
+    <div class="row"><div class="row-dot blue"></div><div class="row-t"><strong>СУОТ</strong>Система управления охраной труда — часть общей системы управления. Включает: политику ОТ, цели, ЛНА, процедуры управления рисками. Обеспечивает профилактику травматизма и профзаболеваний</div></div>
+    <div class="row"><div class="row-dot green"></div><div class="row-t"><strong>ИОТ — 5 разделов</strong>1) Общие требования; 2) Перед началом работы; 3) Во время работы; 4) В аварийных ситуациях; 5) По окончании работы. Основание: Приказ № 772н (2021)</div></div>
+  </div>
+</div>
+
+<!-- 12. Ловушки (full width) -->
+<div class="card trap-card">
+  <div class="card-head"><span class="card-icon">🚨</span><h3>Ловушки на экзамене — не перепутай</h3></div>
+  <div class="card-body">
+    <div class="trap-grid">
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Ростехнадзор ≠ главный по охране труда.</b> Главный — Роструд. Ростехнадзор — промышленная и атомная безопасность.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Штраф и перевод на нижеоплачиваемую должность</b> — запрещены как дисциплинарные взыскания.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Акт Н-1 — 3 дня</b>, а не 15. 15 дней — только для тяжёлых/смертельных НС.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>ПДКмр — 20 минут</b>, а не 8 часов. ПДКрз — 8 часов на всю карьеру.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>ISO 14000 не нормирует конкретные выбросы.</b> Только организационные процедуры EMS.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Обучение членов комитета ОТ — 1 раз в 3 года</b>, не ежегодно.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Аудит 1-й стороны — внутренний; 3-й стороны — внешний</b> независимый для сертификации.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Срок исковой давности по экологическому вреду — 20 лет</b>, а не 3 года как в ГК РФ.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>При надзоре нет права вмешательства</b> в деятельность поднадзорного, только выявление нарушений.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Уголовная ответственность — только для физических лиц.</b> Компанию в тюрьму не посадят.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>К_т = Т / N</b> (тяжесть = дни / число НС). Не путать с К_ч = (N/P)×1000.</span></div>
+      <div class="trap-row"><span class="trap-x">✗</span><span class="trap-t"><b>Акт Н-1 хранится 45 лет</b>, а не 5 и не 10.</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .grid -->
+</div><!-- .main -->
+
+<script>
+let secs = 15*60, running = false, tid = null;
+const fmtT = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const el = document.getElementById('tmr');
+const btn = document.getElementById('tbtn');
+function upd() { el.textContent = fmtT(secs); el.className = 'timer' + (secs <= 60 ? ' red' : ''); }
+function toggleTimer() {
+  if (running) { clearInterval(tid); running = false; btn.textContent = '▶'; }
+  else {
+    if (secs <= 0) { secs = 15*60; upd(); }
+    running = true; btn.textContent = '⏸';
+    tid = setInterval(() => { secs--; upd(); if (secs <= 0) { clearInterval(tid); running = false; btn.textContent = '▶'; } }, 1000);
+  }
+}
+function resetTimer() { clearInterval(tid); running = false; secs = 15*60; upd(); btn.textContent = '▶'; }
+upd();
+</script>
+</body>
+</html>

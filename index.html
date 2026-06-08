@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Надзор и контроль — Подготовка к экзамену</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --border: #2a2d3e;
+  --accent: #6c8fff;
+  --accent2: #52d98e;
+  --accent3: #ffb547;
+  --text: #e8eaf6;
+  --muted: #8b8fa8;
+  --danger: #ff6b6b;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BG gradient ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(108,143,255,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(82,217,142,.06) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+
+/* ── Hero ── */
+.hero { text-align: center; }
+.badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: rgba(108,143,255,.1);
+  border: 1px solid rgba(108,143,255,.25);
+  color: var(--accent);
+  font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: .3rem .75rem; border-radius: 99px;
+  margin-bottom: 1rem;
+}
+h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+  font-weight: 900; line-height: 1.2;
+  margin-bottom: .6rem;
+}
+h1 em { font-style: normal; color: var(--accent); }
+.sub {
+  font-size: .85rem; color: var(--muted); line-height: 1.6;
+}
+
+/* ── Cards ── */
+.cards { display: flex; flex-direction: column; gap: .75rem; }
+
+.card {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  text-decoration: none; color: var(--text);
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--c-accent, var(--accent));
+  opacity: 0; transition: opacity .18s;
+}
+.card:active { transform: scale(.98); }
+
+@media (hover: hover) {
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.4); border-color: var(--c-accent, var(--accent)); }
+  .card:hover::before { opacity: 1; }
+}
+
+.card-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--c-bg, rgba(108,143,255,.12));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.card-text { flex: 1; min-width: 0; }
+.card-title { font-weight: 700; font-size: .95rem; margin-bottom: .15rem; }
+.card-desc { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+.card-arrow { color: var(--c-accent, var(--accent)); font-size: 1.1rem; flex-shrink: 0; }
+
+.card-theory  { --c-accent: var(--accent);  --c-bg: rgba(108,143,255,.12); }
+.card-test    { --c-accent: var(--accent2); --c-bg: rgba(82,217,142,.12); }
+.card-repeat  { --c-accent: var(--accent3); --c-bg: rgba(255,181,71,.12); }
+
+/* ── Stats ── */
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem;
+}
+.stat {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: .75rem .5rem; text-align: center;
+}
+.stat-val { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 900; color: var(--accent); }
+.stat-lbl { font-size: .68rem; color: var(--muted); margin-top: .2rem; line-height: 1.3; }
+
+/* ── Footer ── */
+.footer { text-align: center; font-size: .72rem; color: var(--muted); }
+
+/* ── Fade in ── */
+.hero, .cards, .stats { animation: fadeUp .5s ease both; }
+.cards { animation-delay: .08s; }
+.stats { animation-delay: .16s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge">🎓 Подготовка к экзамену</div>
+    <h1>Надзор и контроль<br>в сфере <em>безопасности</em></h1>
+    <p class="sub">Охрана труда · Промышленная безопасность · Экология · ГОЧС</p>
+  </div>
+
+  <div class="cards">
+    <a href="theory.html" class="card card-theory">
+      <div class="card-icon">📚</div>
+      <div class="card-text">
+        <div class="card-title">Теория</div>
+        <div class="card-desc">Полный конспект по всем вопросам экзамена</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+    <a href="test.html" class="card card-test">
+      <div class="card-icon">✍️</div>
+      <div class="card-text">
+        <div class="card-title">Тест</div>
+        <div class="card-desc">40 вопросов с развёрнутыми ответами</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+    <a href="repeat.html" class="card card-repeat">
+      <div class="card-icon">⚡</div>
+      <div class="card-text">
+        <div class="card-title">Повторение</div>
+        <div class="card-desc">Ключевые факты и ловушки за 15 минут</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val">26</div><div class="stat-lbl">вопросов на экзамене</div></div>
+    <div class="stat"><div class="stat-val">11</div><div class="stat-lbl">лекций в базе</div></div>
+    <div class="stat"><div class="stat-val">40</div><div class="stat-lbl">вопросов в тесте</div></div>
+  </div>
+
+  <div class="footer">Материал из лекций · ГОСТ · ТК РФ · КоАП · УК РФ</div>
+
+</div>
+</body>
+</html>
